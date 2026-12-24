@@ -24,7 +24,6 @@ const COLOR = {
   "mortgage-disparities": "#f59e0b",
   indiafinbench: "#22d3ee",
   "diabetes-external-validation": "#10b981",
-  "subgroup-fairness-reversal": "#34d399",
   "confidently-wrong": "#ef4444",
   "scorer-partial-identification": "#ec4899",
 };
@@ -58,8 +57,8 @@ const records = [...publications]
 
 // Guard rails, checked at generation time so a bad record can never reach the site.
 const VOCAB = ["Published", "Submitted", "Under review", "In preparation"];
-const PREPRINT = /^arXiv preprint \d{4}\.\d{4,5}$/;
-const NAMEABLE = new Set(["IEEE Xplore (CIPHER-2026)", "DMLR", "Journal of Housing Economics", ""]);
+const PREPRINT = /^(arXiv preprint \d{4}\.\d{4,5}|SSRN working paper \d+)$/;
+const NAMEABLE = new Set(["IEEE Xplore (CIPHER-2026)", ""]);
 for (const r of records) {
   if (!VOCAB.includes(r.status) && !PREPRINT.test(r.status)) throw new Error(`${r.slug}: status "${r.status}" outside the vocabulary`);
   if (!NAMEABLE.has(r.venue)) throw new Error(`${r.slug}: venue "${r.venue}" is not a public venue`);

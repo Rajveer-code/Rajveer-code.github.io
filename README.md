@@ -25,12 +25,12 @@ In DOM order (`index.html`):
 | **Trajectory** | "The trajectory." — a scroll-scrubbed vertical **Gantt timeline**: a centred time-spine with systems to the right, research papers to the left, duration bars, and a growing playhead. |
 | **Impact** | An interactive node **constellation** (SVG) of 30+ metrics across six categories, with a central HUD that updates on hover. On touch it becomes a native stacked card list of the same data. |
 | **Work** | Featured systems as cards (whole-card click → case study). |
-| **Research** | Seven papers, with a WebGL **research spiral** (`spiral.js`). Every card is generated from one record, so a status cannot drift between views. |
+| **Research** | Six papers, with a WebGL **research spiral** (`spiral.js`). Every card is generated from one record, so a status cannot drift between views. |
 | **Stack** | Tooling grouped by domain, rendered from data with logo icons. |
 | **Contact** | Links + a live local clock. |
 
 Six case-study pages (`project-*.html`) cover the systems in depth, sharing `css/style.css`
-+ `js/detail.js`. Three older paper pages remain as short stubs: they keep their URLs alive
++ `js/detail.js`. Two older paper pages remain as short stubs: they keep their URLs alive
 for the résumé, ORCID and Scholar links that point at them, carry a canonical to the paper's
 page on the [research site](https://rajveer-research.vercel.app), and send the reader there.
 
@@ -49,7 +49,7 @@ page on the [research site](https://rajveer-research.vercel.app), and send the r
 ```
 index.html            — homepage, fully baked into HTML (SEO + no-JS safe)
 404.html               — themed not-found page (GitHub Pages serves it with a 404 status)
-project-*.html         — 6 system case studies + 7 canonical stubs for retired paper URLs
+project-*.html         — 6 system case studies + 2 canonical stubs for retired paper URLs
 favicon.ico, apple-touch-icon.png
 sitemap.xml            — the 7 self-canonical pages (stubs are deliberately absent)
 robots.txt, llms.txt   — crawl and model-readable summary
@@ -78,12 +78,12 @@ devserver.py           — local dev server (no-store headers)
 
 ## Content and checks
 
-Statuses, venues and links for the seven papers are generated, never typed twice:
+Statuses, venues and links for the six papers are generated, never typed twice:
 
 ```bash
 node tools/sync-papers.mjs      # js/papers.js from the research site's own record
 node tools/build-lists.mjs      # the two static lists in index.html
-node tools/build-stubs.mjs      # the three retired paper pages
+node tools/build-stubs.mjs      # the two retired paper pages
 node tools/build-seo.mjs        # sitemap.xml, llms.txt, social and JSON-LD head blocks
 node tools/build-og.mjs         # assets/og/*.png (needs Edge and a network connection)
 python tools/optimize-images.py # logos to 128px, share cards quantised (idempotent)

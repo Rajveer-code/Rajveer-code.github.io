@@ -21,8 +21,8 @@
   var FF_MONO = '"DM Mono", "JetBrains Mono", monospace';
   var FF_SANS = '"DM Sans", system-ui, sans-serif';
 
-  /* 14 entries — earliest first → top. track groups the bar lanes.
-     start/end estimated (owner-approved): Jun 2025 → Oct 2026, scheduled so the
+  /* 11 entries — earliest first → top. track groups the bar lanes.
+     start/end estimated (owner-approved): Jun 2025 → Dec 2026, scheduled so the
      SYSTEM side is strictly sequential (1 lane) and the RESEARCH side never has
      more than 2 concurrent bars — mirrors the reference's clean lane structure. */
   var ENTRIES = [
@@ -31,13 +31,13 @@
       bullets: [
         "A no-login entry point — the barrier to first contact in student mental health is identity.",
         "Mood-based routing to check-ins, an AI companion, activities and peer community, with crisis escalation.",
-        "Selected among the top 50 of 250 teams at Smart India Hackathon 2025.",
+        "Top 5 of about 250 teams in the college round of Smart India Hackathon 2025.",
       ] },
     { id: "diabetes-eval", track: "research", slug: "diabetes-external-validation", color: "#10b981",
       role: "Type 2 Diabetes ML Evaluation", start: [2025,5], end: [2025,7],
       bullets: [
-        "XGBoost reaches 0.794 AUC internally, 0.717 on an external population 83× larger.",
-        "A 9.7% deployment gap quantified, with a full subgroup fairness audit.",
+        "XGBoost reaches 0.794 AUC internally and 0.770 on an external population 82× larger.",
+        "The paper prints 0.717: the two surveys code the same answers differently. A correction has been sent.",
         "SHAP: age and BMI dominate; race/ethnicity ranks 4th, so an explicit audit is required.",
       ] },
     { id: "finsight", track: "system", color: "#38bdf8", url: "project-finsight.html",
@@ -82,13 +82,6 @@
         "108 of 240 cross-network evaluations score below ROC-AUC 0.5; the worst reaches 0.0697.",
         "Nine to eleven of twelve testbed pairs fail at the ranking, where recalibration cannot help.",
       ] },
-    { id: "subgroup-fairness", track: "research", slug: "subgroup-fairness-reversal", color: "#34d399",
-      role: "Higher AUC, Fewer Cases Flagged", start: [2026,7], end: [2026,8],
-      bullets: [
-        "Five federated strategies against a composition-matched centralised control, over ten seeds.",
-        "FedAvg narrows the White-Black AUC gap from 0.0175 to 0.0051.",
-        "At 20% screening capacity the sensitivity gap widens from 0.071 to 0.091: 437 fewer flagged per 100,000.",
-      ] },
     { id: "fairscope", track: "system", color: "#e3c07e", url: "project-fairscope.html",
       role: "fairscope", company: "System · PyPI library", start: [2026, 7], end: [2026, 9],
       bullets: [
@@ -97,11 +90,11 @@
         "Five modules shipped at v0.3.0 — 100% line coverage on the statistical core, CI green on Python 3.9–3.12.",
       ] },
     { id: "scorer-audit", track: "research", slug: "scorer-partial-identification", color: "#ec4899",
-      role: "Which Orderings Survive?", start: [2026,8], end: [2026,9],
+      role: "Which Orderings Survive?", start: [2026,8], end: [2026,11],
       bullets: [
-        "A 400-item human audit of MATH-Hard responses; three verifiers read all 35,748 responses of 27 models.",
-        "174 of 351 pairwise orderings certified at a reference tolerance of 0.01, and none without the pooling assumption.",
-        "15.9% of strictly ordered model pairs reversed when the leaderboard changed its verifier.",
+        "A change of grader reverses 17.8% of untied model pairs on MATH-Hard, although no answers changed.",
+        "Each ordering gets a tipping point: how uneven grader error must be before the order could flip.",
+        "On three current leaderboards, none of the 1,461 pairs with a tipping point above 2 reversed.",
       ] },
     { id: "shift-alarm", track: "research", slug: "shift-alarm-safety-certificate", color: "#c9a25a",
       role: "A Shift Alarm Is Not a Certificate", start: [2026,9], end: [2026,9],
@@ -123,7 +116,7 @@
   });
 
   var Y0 = [2025, 5];            /* origin: Jun 2025 = month 0 (top) */
-  var YEND = [2026, 11];         /* axis end (padded below the last entry's card, Oct '26) */
+  var YEND = [2026, 11];         /* axis end (the last bar ends here, Dec '26) */
 
   /* ── time helpers ── */
   function ym(d) { return (d[0] - Y0[0]) * 12 + (d[1] - Y0[1]); }   /* months since origin */

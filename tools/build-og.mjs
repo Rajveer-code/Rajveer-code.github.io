@@ -23,7 +23,7 @@ const CARDS = [
     eyebrow: "Decision Systems Research",
     title: "Rajveer Singh Pall",
     line: "Testing whether deployed systems are fair and honest, and shipping the systems that check.",
-    facts: ["7 papers", "6 systems"],
+    facts: ["6 papers", "6 systems"],
   },
   {
     out: "aria.png",
@@ -65,7 +65,7 @@ const CARDS = [
     eyebrow: "Product",
     title: "SereneSpace",
     line: "Anonymous mental-health support for students, built for a hackathon and kept usable.",
-    facts: ["top 50 of 250", "Smart India Hackathon 2025"],
+    facts: ["top 5 of about 250", "Smart India Hackathon 2025"],
   },
 ];
 

@@ -213,15 +213,14 @@
       return p.venue ? p.venue + " · " + p.status : p.status;
     }
     var HL = [
-      { title: "Which Orderings Survive?", time: paperTag("scorer-partial-identification"), sub: "174 of 351 leaderboard orderings certified by a human audit" },
-      { title: "Smart India Hackathon 2025", time: "Top 50 of 250",        sub: "SereneSpace — anonymous student mental-health" },
-      { title: "Seven Papers",               time: "2025–26",              sub: "1 published · 2 submitted or under review · 1 preprint · 3 in preparation" },
+      { title: "Which Orderings Survive?", time: paperTag("scorer-partial-identification"), sub: "17.8% of model pairs reversed by a change of grader" },
+      { title: "Smart India Hackathon 2025", time: "Top 5 of 250, college round", sub: "SereneSpace — anonymous student mental-health" },
+      { title: "Six Papers",                 time: "2025–26",              sub: "1 published · 2 preprints · 3 in preparation" },
       { title: "IndiaFinBench",              time: paperTag("indiafinbench"),          sub: "406 expert QA items · twelve LLMs zero-shot" },
       { title: "FinSight",                   time: "Deployed System",        sub: "14,584 transcripts · IC +0.31 in Energy" },
       { title: "ARIA Assistant",             time: "Local-First Voice AI",   sub: "Zero cloud LLM calls · one RTX 4060" },
       { title: "Persistent Racial Disparities", time: paperTag("mortgage-disparities"), sub: "42 million applications · 14.95 pp approval gap" },
-      { title: "Higher AUC, Fewer Cases Flagged", time: paperTag("subgroup-fairness-reversal"), sub: "437 fewer flagged per 100,000 at 20% capacity" },
-      { title: "Diabetes External Validation", time: paperTag("diabetes-external-validation"), sub: "0.794 internal, 0.717 external on 1.28M records" },
+      { title: "Diabetes External Validation", time: paperTag("diabetes-external-validation"), sub: "0.794 internal, 0.770 external on 1.28M records (corrected)" },
       { title: "Confidently Wrong",          time: paperTag("confidently-wrong"), sub: "108 of 240 cross-network evaluations below chance" },
       { title: "A Shift Alarm Is Not a Certificate", time: paperTag("shift-alarm-safety-certificate"), sub: "68% of real attack flows called benign at high confidence" }
     ];
@@ -336,11 +335,11 @@
     var HCX = 650, HCY = 320;
       var CATS = [
         { label: "MODEL PERFORMANCE", cx: 880, cy: 138, color: "#c9a25a", nodes: [
-          { cx: 780, cy: 88, val: "0.717",  sub: "External AUROC · Diabetes Risk * NHANES to BRFSS", desc: "Internal 0.794 falls to 0.717 on 1.28M BRFSS records, a 9.7% relative drop; adults 60 and over reach only 0.607." },
-          { cx: 960, cy: 78, val: "0.091",   sub: "Sensitivity Gap at 20% Capacity · Federated Screening * FedAvg",      desc: "The White-Black AUC gap narrows to 0.0051 while the gap in who is actually flagged widens from 0.071 to 0.091." },
-          { cx: 840, cy: 218, val: "174 / 351", sub: "Orderings Certified · MATH-Hard * 27 models",           desc: "A 400-item human audit certifies 174 of 351 pairwise orderings at a reference tolerance of 0.01, and none without the pooling assumption." },
+          { cx: 780, cy: 88, val: "0.770",  sub: "External AUROC · Diabetes Risk * NHANES to BRFSS", desc: "Internal 0.794 against 0.770 on 1.28M BRFSS records. The paper prints 0.717, which mismatched survey codes had lowered; a correction has been sent." },
+          { cx: 990, cy: 78, val: "0.39 → 0.73", sub: "Median Macro-F1 * Cross-Network Detection", desc: "Ten labelled flows from the new network, added to the source data, lift median macro-F1 from 0.39 to 0.73." },
+          { cx: 840, cy: 218, val: "17.8%", sub: "Pairs Reversed by a New Grader · MATH-Hard * 397 models", desc: "Replacing the leaderboard's grader reverses 17.8% of untied model pairs, although no model's answers changed." },
           { cx: 1000, cy: 188, val: "35.9 pts",  sub: "Numerical-Reasoning Spread · IndiaFinBench * 12 LLMs", desc: "Numerical reasoning separates the twelve models most, with a 35.9-point spread in zero-shot accuracy." },
-          { cx: 900, cy: 248, val: "15.9%", sub: "Pairs Reversed by a Verifier Change * Open LLM Leaderboard",         desc: "When the leaderboard changed verifier in February 2025, 15.9% of the model pairs that both scores order strictly reversed." }
+          { cx: 900, cy: 248, val: "0 / 1,461", sub: "High-Margin Pairs Reversed * Three Current Leaderboards", desc: "No pair with a tipping point above 2 reversed under a second judge or grader. On MATH-Hard, 10.9% of such pairs did." }
         ]},
         { label: "DATA SCALE", cx: 1110, cy: 320, color: "#38bdf8", nodes: [
           { cx: 1020, cy: 240, val: "42.3M",    sub: "Mortgage Records · HMDA * 2020-2024",          desc: "Every U.S. mortgage application in the window: the base for the racial-disparity study." },
@@ -357,14 +356,14 @@
           { cx: 860, cy: 602, val: "7.1 GB",  sub: "Peak VRAM · ARIA * RTX 4060 / 8 GB Card",       desc: "The faster-whisper, Qwen3-8B and TTS pipeline fits in 7.1 GB VRAM on a consumer GPU." }
         ]},
         { label: "RESEARCH OUTPUT", cx: 420, cy: 502, color: "#fcd34d", nodes: [
-          { cx: 320, cy: 442, val: "7",       sub: "Papers * 1 published · 2 submitted or under review",  desc: "One published in IEEE Xplore, one submitted to DMLR, one under review at the Journal of Housing Economics, one arXiv preprint and three in preparation." },
-          { cx: 510, cy: 422, val: "35,748", sub: "Responses Read Three Ways * Which Orderings Survive?", desc: "Three verifiers read all 35,748 published MATH-Hard responses of 27 models, and disagree on 1,159 of them." },
-          { cx: 360, cy: 572, val: "50/250", sub: "SIH 2025 · SereneSpace * Smart India Hackathon",     desc: "Top 50 of 250 teams at the Smart India Hackathon with an anonymous student mental-health platform." },
+          { cx: 320, cy: 442, val: "6",       sub: "Papers * 1 published · 2 preprints",  desc: "One published in IEEE Xplore, one arXiv preprint, one SSRN working paper and three in preparation." },
+          { cx: 510, cy: 422, val: "397", sub: "Models Graded Again * Which Orderings Survive?", desc: "The stored MATH-Hard answers of 397 models, graded again with the answers unchanged." },
+          { cx: 360, cy: 572, val: "Top 5", sub: "SIH 2025 · SereneSpace * Smart India Hackathon",     desc: "Top 5 of about 250 teams in the college round of the Smart India Hackathon, with an anonymous student mental-health platform." },
           { cx: 540, cy: 552, val: "5+",     sub: "Live Deployments * Hugging Face · Vercel · Render",   desc: "Hugging Face Spaces, Vercel, Render and a PyPI package, all publicly accessible." },
           { cx: 440, cy: 612, val: "406", sub: "Expert-Annotated Questions * IndiaFinBench", desc: "406 question-answer pairs over SEBI and RBI regulation across four task types, released with code and model outputs." }
         ]},
         { label: "FAIRNESS & IMPACT", cx: 190, cy: 320, color: "#34d399", nodes: [
-          { cx: 80, cy: 250, val: "437",   sub: "Fewer Flagged per 100,000 * Federated Screening", desc: "Under a race-blind screening policy at 20% capacity FedAvg flags 437 fewer reference-positive Black respondents per 100,000 than the centralised control." },
+          { cx: 80, cy: 250, val: "14.95 pp", sub: "Approval Gap * Mortgage Disparities", desc: "The raw Black-White gap in mortgage approval across 42 million U.S. applications, 2020-2024." },
           { cx: 280, cy: 280, val: "74.6%",  sub: "Gap Within Lenders * Mortgage Disparities",         desc: "74.6% of the 14.95-point Black-White approval gap sits inside individual lenders rather than between them." },
           { cx: 120, cy: 400, val: "33-39%", sub: "Bias Caught by Equity Axis * ARIA Audit",           desc: "Failures caught by ARIA's equity axis that calibration, faithfulness and consistency missed." },
           { cx: 270, cy: 410, val: "108 / 240",   sub: "Evaluations Below Chance * Cross-Network Detection",      desc: "Cross-network transfer passes through chance rather than decaying to it; the worst run scores ROC-AUC 0.0697." },
@@ -373,7 +372,7 @@
         { label: "BENCHMARKS", cx: 420, cy: 138, color: "#22d3ee", nodes: [
           { cx: 340, cy: 78, val: "0.785",   sub: "Recall@5 · RAG Hybrid * BM25 + FAISS + RRF",        desc: "Hybrid retrieval on the IndiaFinBench corpus, 9.7 points above dense-only." },
           { cx: 510, cy: 118, val: "IC+0.31", sub: "Alpha Signal · FinSight Energy * Walk-Forward",  desc: "Cross-sectional information coefficient in the Energy sector under strict walk-forward discipline." },
-          { cx: 370, cy: 228, val: "0.607",   sub: "External AUC, Age 60+ * Diabetes Validation",      desc: "Adults over 60 reach an external AUC of 0.607 against 0.742 for ages 18 to 39." },
+          { cx: 370, cy: 228, val: "0 / 351", sub: "Pairs a Human Audit Orders Alone * Which Orderings Survive?", desc: "With no added assumption, a 400-response human audit orders none of 351 model pairs." },
           { cx: 530, cy: 208, val: "9 to 11 / 12", sub: "Pairs Failing at the Ranking * Cross-Network Detection",   desc: "Nine to eleven of twelve testbed pairs fail at the ranking rather than the threshold, depending on how the two losses are compared." },
           { cx: 290, cy: 148, val: "+9.7 pp", sub: "RAG Recall@5 Gain * Hybrid vs Dense-Only",      desc: "Hybrid BM25, FAISS and RRF retrieval lifts Recall@5 from about 0.688 to 0.785 on regulatory QA." }
         ]}
@@ -412,7 +411,7 @@
     var defaultHUD = {
       val:   "30 Metrics",
       sub:   "ML Research & Deployed Systems * Rajveer Singh Pall",
-      desc:  "An end-to-end research portfolio spanning causal inference, federated learning, fairness audits, NLP benchmarking, and local AI systems. Hover any node to inspect the metric.",
+      desc:  "An end-to-end research portfolio spanning causal inference, network security, fairness audits, NLP benchmarking, and local AI systems. Hover any node to inspect the metric.",
       color: "#ffffff"
     };
 

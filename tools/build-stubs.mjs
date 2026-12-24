@@ -16,13 +16,10 @@ const papersSrc = readFileSync(join(ROOT, "js/papers.js"), "utf8");
 const PAPERS = JSON.parse(papersSrc.slice(papersSrc.indexOf("["), papersSrc.lastIndexOf("]") + 1));
 const bySlug = Object.fromEntries(PAPERS.map((p) => [p.slug, p]));
 
-// Retired page -> the paper it now points at. project-federated-diabetes.html is the
-// important one: the study it described was retracted, and the page that replaced it
-// is a different paper about the same screening setting.
+// Retired page -> the paper it now points at.
 const STUBS = {
   "project-disparities.html": "mortgage-disparities",
   "project-diabetes-eval.html": "diabetes-external-validation",
-  "project-federated-diabetes.html": "subgroup-fairness-reversal",
 };
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

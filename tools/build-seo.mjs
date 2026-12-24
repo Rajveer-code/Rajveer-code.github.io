@@ -51,7 +51,7 @@ const systems = [
   ["fairscope", "project-fairscope.html", "Subgroup-stratified, calibration-aware fairness auditing on PyPI."],
   ["FinSight", "project-finsight.html", "Earnings-intelligence pipeline over 14,584 transcripts from 601 S&P 500 firms."],
   ["FinSight + Web", "project-finsight-web.html", "A scroll-driven WebGL monograph of the FinSight findings."],
-  ["SereneSpace", "project-serenespace.html", "Anonymous student mental-health platform, top 50 of 250 at Smart India Hackathon 2025."],
+  ["SereneSpace", "project-serenespace.html", "Anonymous student mental-health platform, top 5 of about 250 teams in the college round of Smart India Hackathon 2025."],
 ];
 writeFileSync(
   join(ROOT, "llms.txt"),

@@ -28,7 +28,6 @@ const TIMELINE = [
   "indiafinbench",
   "project-aria.html",
   "confidently-wrong",
-  "subgroup-fairness-reversal",
   "project-fairscope.html",
   "scorer-partial-identification",
   "shift-alarm-safety-certificate",

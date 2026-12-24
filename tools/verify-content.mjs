@@ -29,7 +29,6 @@ const INDEXABLE = [
 const STUBS = [
   "project-disparities.html",
   "project-diabetes-eval.html",
-  "project-federated-diabetes.html",
 ];
 const HTML = [...INDEXABLE, ...STUBS];
 const SCRIPTS = ["js/home.js", "js/spiral.js", "js/trajectory.js", "js/detail.js", "js/papers.js", "js/field.js"];
@@ -61,6 +60,10 @@ const BANNED = [
   [/transaction[- ]cost trap/i, "withdrawn paper P8"],
   [/89\.7\s*%/, "superseded IndiaFinBench single-leader accuracy"],
   [/#1 LLM/i, "ranking claim the paper's own result contradicts"],
+  [/0\.607|9\.7\s*% (drop|relative|deployment)/i, "diabetes figure from the miscoded external data"],
+  [/174 (of|\/) 351|15\.9\s*%|survive a human reader/i, "superseded leaderboard paper"],
+  [/fewer cases flagged|subgroup-fairness-reversal/i, "paper dropped from the record"],
+  [/\b50 ?(of|\/) ?250\b/, "superseded hackathon placing"],
   // Venues that must never be named: double-blind submissions under review.
   [/Applied Intelligence|Computational Economics|\bCMPB\b|Computer Methods and Programs/i, "blind venue named"],
   // Private or anonymised repositories.
@@ -85,9 +88,9 @@ const BANNED = [
 
 // ---- 2. Status vocabulary ----------------------------------------------------
 const VOCAB = ["Published", "Submitted", "Under review", "In preparation"];
-const PREPRINT = /^arXiv preprint \d{4}\.\d{4,5}$/;
-// Venues named exactly as on the CV (TRUTH.md, 2026-10-19 block). Anything else stays unnamed.
-const NAMEABLE = ["IEEE Xplore (CIPHER-2026)", "DMLR", "Journal of Housing Economics"];
+const PREPRINT = /^(arXiv preprint \d{4}\.\d{4,5}|SSRN working paper \d+)$/;
+// Venues named exactly as on the CV (2026-12-15). Anything else stays unnamed.
+const NAMEABLE = ["IEEE Xplore (CIPHER-2026)"];
 {
   const gate = "vocabulary";
   let bad = 0;

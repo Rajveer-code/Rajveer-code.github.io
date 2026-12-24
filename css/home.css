@@ -268,16 +268,16 @@ html.hero-go .hero-status { animation: h-rise 0.7s ease 1.2s forwards; }
 .edu-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1rem; margin-bottom: 1.6rem; }
 .edu-kicker { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
 .edu-note { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.03em; color: var(--text-3); }
-.sgpa-track { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.8rem; align-items: end; max-width: 560px; }
+.sgpa-track { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.8rem; align-items: end; max-width: 560px; }
 .sgpa-pt { display: grid; grid-template-rows: 92px auto auto; align-items: end; gap: 0.5rem; text-align: center; }
 .sgpa-bar { display: block; width: 8px; height: var(--v, 60%); justify-self: center; align-self: end; background: linear-gradient(var(--gold-br), var(--gold)); border-radius: 4px; opacity: 0.5; }
 .sgpa-pt.is-current .sgpa-bar { opacity: 1; box-shadow: 0 0 16px rgba(201,162,90,0.5); }
 .sgpa-val { font-family: var(--disp); font-weight: 600; font-size: 0.95rem; color: var(--text-2); font-variant-numeric: tabular-nums; }
 .sgpa-pt.is-current .sgpa-val { color: var(--gold-br); }
-.sgpa-sem { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); }
+.sgpa-sem { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); white-space: nowrap; }
 @media (max-width: 460px) {
   .sgpa-pt { grid-template-rows: 64px auto auto; gap: 0.35rem; }
-  .sgpa-sem { font-size: 0.6875rem; letter-spacing: 0.04em; }
+  .sgpa-sem { font-size: 0.6875rem; letter-spacing: 0; }
 }
 
 /* ── Credentials ── */
