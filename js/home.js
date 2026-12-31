@@ -365,7 +365,6 @@
         { label: "FAIRNESS & IMPACT", cx: 190, cy: 320, color: "#34d399", nodes: [
           { cx: 80, cy: 250, val: "14.95 pp", sub: "Approval Gap * Mortgage Disparities", desc: "The raw Black-White gap in mortgage approval across 42 million U.S. applications, 2020-2024." },
           { cx: 280, cy: 280, val: "74.6%",  sub: "Gap Within Lenders * Mortgage Disparities",         desc: "74.6% of the 14.95-point Black-White approval gap sits inside individual lenders rather than between them." },
-          { cx: 120, cy: 400, val: "33-39%", sub: "Bias Caught by Equity Axis * ARIA Audit",           desc: "Failures caught by ARIA's equity axis that calibration, faithfulness and consistency missed." },
           { cx: 270, cy: 410, val: "108 / 240",   sub: "Evaluations Below Chance * Cross-Network Detection",      desc: "Cross-network transfer passes through chance rather than decaying to it; the worst run scores ROC-AUC 0.0697." },
           { cx: 40, cy: 330, val: "4 axes", sub: "Audit Dimensions · ARIA * Cal, Faith, Consist, Equity", desc: "Calibration, faithfulness, consistency and equity: four independent axes that expose different blind spots." }
         ]},

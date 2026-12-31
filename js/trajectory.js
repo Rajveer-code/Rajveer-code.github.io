@@ -73,7 +73,7 @@
       bullets: [
         "A fully local voice AI — faster-whisper → Qwen3-8B → five-axis audit → Piper TTS.",
         "16 real tools, ≤7.1 GB VRAM on one RTX 4060, zero cloud LLM calls.",
-        "The equity axis catches 33–39% of failures other guardrails miss.",
+        "The audit harness is open source as a separate package, aria-audit.",
       ] },
     { id: "confidently-wrong", track: "research", slug: "confidently-wrong", color: "#ef4444",
       role: "Confidently Wrong", start: [2026,5], end: [2026,7],
