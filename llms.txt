@@ -6,7 +6,7 @@ Statuses are stated exactly and never upgraded. Papers under double-blind review
 
 ## Systems
 
-- [ARIA Assistant](https://rajveer-code.github.io/project-aria.html): Local-first voice agent: 16 tools, 7.1 GB VRAM, no cloud LLM calls.
+- [ARIA Assistant](https://rajveer-code.github.io/project-aria.html): Local-first voice agent: 16 tools, a planned limit of 7.1 GB VRAM, no cloud LLM calls.
 - [IndiaFinBench](https://rajveer-code.github.io/project-indiafinbench.html): 406 expert-annotated questions over SEBI and RBI regulation, with a hybrid BM25 and FAISS retrieval stack.
 - [fairscope](https://rajveer-code.github.io/project-fairscope.html): Subgroup-stratified, calibration-aware fairness auditing on PyPI.
 - [FinSight](https://rajveer-code.github.io/project-finsight.html): Earnings-intelligence pipeline over 14,584 transcripts from 601 S&P 500 firms.

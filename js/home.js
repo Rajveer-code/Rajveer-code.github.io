@@ -352,8 +352,8 @@
           { cx: 800, cy: 412, val: "0",        sub: "Cloud LLM Calls · ARIA * Fully Local Pipeline",  desc: "The entire voice-to-voice pipeline runs on a single RTX 4060: faster-whisper, Qwen3-8B and TTS." },
           { cx: 990, cy: 452, val: "16",       sub: "Local Tool Registry · ARIA * Offline Routing",   desc: "Web search, calendar, code execution and system control, all routed through a local model, offline." },
           { cx: 770, cy: 522, val: "12 LLMs",  sub: "Models Benchmarked * IndiaFinBench / Zero-Shot", desc: "Twelve contemporary models scored zero-shot on Indian financial regulatory text." },
-          { cx: 950, cy: 582, val: "1 GPU",   sub: "Consumer Hardware · ARIA * RTX 4060",            desc: "About 7.1 GB VRAM: a single consumer GPU runs the whole ARIA multi-tool voice assistant." },
-          { cx: 860, cy: 602, val: "7.1 GB",  sub: "Peak VRAM · ARIA * RTX 4060 / 8 GB Card",       desc: "The faster-whisper, Qwen3-8B and TTS pipeline fits in 7.1 GB VRAM on a consumer GPU." }
+          { cx: 950, cy: 582, val: "1 GPU",   sub: "Consumer Hardware · ARIA * RTX 4060",            desc: "Planned limit 7.1 GB VRAM: a single consumer GPU runs the whole ARIA multi-tool voice assistant." },
+          { cx: 860, cy: 602, val: "7.1 GB",  sub: "Planned VRAM Limit · ARIA * RTX 4060 / 8 GB Card",       desc: "The faster-whisper, Qwen3-8B and TTS pipeline is planned to stay within 7.1 GB VRAM on a consumer GPU." }
         ]},
         { label: "RESEARCH OUTPUT", cx: 420, cy: 502, color: "#fcd34d", nodes: [
           { cx: 320, cy: 442, val: "6",       sub: "Papers * 1 published · 2 preprints",  desc: "One published in IEEE Xplore, one arXiv preprint, one SSRN working paper and three in preparation." },
@@ -408,7 +408,7 @@
     var spokeLines = null;
 
     var defaultHUD = {
-      val:   "30 Metrics",
+      val:   "29 Metrics",
       sub:   "ML Research & Deployed Systems * Rajveer Singh Pall",
       desc:  "An end-to-end research portfolio spanning causal inference, network security, fairness audits, NLP benchmarking, and local AI systems. Hover any node to inspect the metric.",
       color: "#ffffff"
